@@ -1,0 +1,24 @@
+{
+    "languages": {
+        "CSS": {
+            "language_servers": [
+                "tailwindcss-intellisense-css",
+                "!vscode-css-language-server",
+                "..."
+            ]
+        }
+    },
+
+    "lsp": {
+        "vtsls": {
+            "settings": {
+                "typescript": {
+                    "preferences": {
+                        "importModuleSpecifier": "non-relative",
+                        "preferTypeOnlyAutoImports": true
+                    }
+                }
+            }
+        }
+    }
+}
