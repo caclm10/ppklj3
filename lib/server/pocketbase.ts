@@ -2,7 +2,7 @@ import { UNAUTHORIZED } from "@/lib/messages";
 import { cookies } from "next/headers";
 import PocketBase, { type AuthRecord } from "pocketbase";
 
-const url = process.env.NEXT_PUBLIC_POCKETBASE_URL;
+const url = process.env.POCKETBASE_URL;
 if (!url) {
     throw new Error("PocketBase URL not defined.");
 }

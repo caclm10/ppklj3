@@ -36,9 +36,7 @@ type AssetPurchaseFormModalProps = {
     purchaseId: string;
 };
 
-function AssetPurchaseFormModal({
-    purchaseId,
-}: AssetPurchaseFormModalProps) {
+function AssetPurchaseFormModal({ purchaseId }: AssetPurchaseFormModalProps) {
     const router = useRouter();
 
     const [state, setState] = React.useState<ActionResponse | null>(null);
@@ -169,6 +167,7 @@ function AssetPurchaseFormModal({
                                         type="number"
                                         placeholder="Masukkan harga"
                                         aria-invalid={fieldState.invalid}
+                                        value={field.value || ""}
                                         onChange={(event) =>
                                             field.onChange(
                                                 event.target.valueAsNumber

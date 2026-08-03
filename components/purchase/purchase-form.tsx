@@ -6,10 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import type { Purchase } from "@/types/model";
-import {
-    purchaseSchema,
-    type PurchaseFormValues,
-} from "@/schemas/purchase";
+import { purchaseSchema, type PurchaseFormValues } from "@/schemas/purchase";
 import type { ActionResponse } from "@/types/action";
 import { createPurchase, updatePurchase } from "@/actions/purchase";
 import { applyFormErrors } from "@/lib/form";
@@ -122,6 +119,11 @@ function PurchaseForm({ item }: PurchaseFormProps) {
                                         <span aria-hidden="true">*</span>
                                     </FieldLabel>
                                     <Select
+                                        items={purchaseTypes?.map((type) => ({
+                                            label: type.name,
+                                            value: type.id,
+                                        }))}
+                                        name={field.name}
                                         value={field.value}
                                         onValueChange={field.onChange}
                                         disabled={isLoadingPurchaseTypes}
